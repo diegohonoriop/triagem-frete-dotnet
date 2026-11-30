@@ -10,7 +10,7 @@ app.MapGet("/frete", (double valor) =>
         return Results.BadRequest(new { erro = "O valor do pedido não pode ser negativo." });
     }
 
-    double frete = valor >= 100 ? 0 : 15;
+    double frete = valor >= 150 ? 0 : 15;
     return Results.Ok(new
     {
         valorPedido = valor,
