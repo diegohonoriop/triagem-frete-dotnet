@@ -19,4 +19,26 @@ app.MapGet("/frete", (double valor) =>
     });
 });
 
+app.MapGet("/desconto", (double valor, double percentual) =>
+{
+    if (valor < 0 || percentual < 0 || percentual > 100)
+    {
+        return Results.BadRequest(new { erro = " Informe um valor positivo e um percentual entre 0 e 100."});
+
+    }
+
+    double valorDesconto = valor * (percentual / 100.0);
+    double valorFinal = valor - valorDesconto;
+    
+    return Results.Ok(new
+    {
+        
+        valorOriginal = valor,
+        percentualAplicado = percentual,
+        valorDesconto = valorDesconto,
+        valorFinal = valorFinal
+
+    });
+});
+
 app.Run();

@@ -42,7 +42,7 @@
       font-weight: bold;
       cursor: pointer;
     }
-    #resultado {
+    #resultado, #resultadoDesconto {
       margin-top: 16px;
       padding: 12px;
       border-radius: 6px;
@@ -58,6 +58,15 @@
     <input id="valor" type="number" step="0.01" placeholder="Ex: 150.00" />
     <button onclick="consultarFrete()">Calcular Frete</button>
     <div id="resultado">Digite um valor e clique em calcular.</div>
+    <div id="resultado">Digite um valor e clique em calcular.</div>
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #e5e7eb;" />
+
+    <label for="percentual">Desconto (%):</label>
+    <input id="percentual" type="number" step="0.01" placeholder="Ex: 10" />
+    <button onclick="consultarDesconto()">Calcular Desconto</button>
+    <div id="resultadoDesconto">Informe o percentual e clique em calcular.</div>
+  
   </div>
 
   <script>
@@ -81,6 +90,29 @@
       box.textContent = dados.freteGratis
         ? `Pedido de R$ ${dados.valorPedido}: FRETE GRÁTIS!`
         : `Pedido de R$ ${dados.valorPedido}: Frete de R$ ${dados.valorFrete}.`;
+    }
+
+    async function consultarDesconto() {
+      const valor = document.getElementById("valor").value;
+      const percentual = document.getElementById("percentual").value;
+      const box = document.getElementById("resultadoDesconto");
+
+      if (!valor || !percentual) {
+        box.textContent = "Informe o valor do pedido e o percentual antes de consultar.";
+        return;
+      }
+
+      const resposta = await fetch(
+        `/desconto?valor=${encodeURIComponent(valor)}&percentual=${encodeURIComponent(percentual)}`
+      );
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        box.textContent = dados.erro || "Erro ao consultar.";
+        return;
+      }
+
+      box.textContent = `Desconto de R$ ${dados.valorDesconto} | Valor final: R$ ${dados.valorFinal}.`;
     }
   </script>
 </body>
